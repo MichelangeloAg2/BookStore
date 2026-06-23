@@ -1,0 +1,957 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- SIDEBAR -->
+
+        <div class="col-md-2 bg-dark text-white min-vh-100 p-3">
+            <h3 class="mb-4">BookStore "Leggi&Rimani"</h3>
+
+            <button class="btn btn-outline-light w-100 mb-2" onclick="showSection('dashboard')">Dashboard</button>
+            <button class="btn btn-outline-light w-100 mb-2" onclick="showSection('libri')">Libri</button>
+            <button class="btn btn-outline-light w-100 mb-2" onclick="showSection('eventi')">Eventi</button>
+            <button class="btn btn-outline-light w-100 mb-2" onclick="showSection('workshop')">Workshop</button>
+            <button class="btn btn-outline-light w-100 mb-2" onclick="showSection('vendite')">Vendite</button>
+            <button class="btn btn-outline-light w-100 mb-2" onclick="showSection('carousel')">Gestione Carousel</button>
+            <button class="btn btn-outline-light w-100 mb-2" onclick="showSection('bookclub')">Club del Libro</button>
+
+
+            <a href="{{ url_for('logout') }}" class="btn btn-danger w-100 mt-4">Logout</a>
+
+        </div>
+
+        <!-- CONTENUTO -->
+
+       <div class="col-md-10 p-4">
+
+            <!-- DASHBOARD -->
+
+            <section id="dashboard" class="content-section active-section">
+                <h1 class="mb-4">Dashboard</h1>
+
+                <div class="row">
+                  <div class="col-md-3">
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <h5>Libri</h5>
+                                <h2>{{ totale_libri }}</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card shadow">
+                          <div class="card-body">
+                                <h5>Eventi</h5>
+                                <h2>{{ totale_eventi }}</h2>
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <h5>Vendite</h5>
+                              <h2>{{ totale_vendite }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card shadow">
+                            <div class="card-body">
+                                <h5>Workshop</h5>
+                              <h2>{{ totale_workshops }}</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEZIONE LIBRI -->
+            <section id="libri" class="content-section">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1>Gestione Libri</h1>
+
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#aggiungiLibroModal">Aggiungi Libro</button>
+    </div>
+
+    <!--FILTRI-->
+                <div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form method="GET" action="{{ url_for('admin') }}">
+            <input type="hidden" name="sezione" value="libri">
+
+            <div class="row align-items-end">
+                <div class="col-md-5">
+
+                    <label class="form-label">Ricerca per Titolo o Autore</label>
+
+                    <input type="text" name="q" class="form-control" placeholder="Inserisci titolo o autore" value="{{ request.args.get('q','') }}">
+                </div>
+
+                <div class="col-md-3">
+
+                    <label class="form-label">Genere</label>
+
+                    <select name="genere" class="form-select">
+                        <option value="">Tutti</option>
+                        <option value="Fantasy" {% if request.args.get('genere') == 'Fantasy' %}selected{% endif %}> Fantasy</option>
+                        <option value="Horror" {% if request.args.get('genere') == 'Horror' %}selected{% endif %}> Horror</option>
+                        <option value="Giallo" {% if request.args.get('genere') == 'Giallo' %}selected{% endif %}> Giallo</option>
+                        <option value="Romanzo" {% if request.args.get('genere') == 'Romanzo' %}selected{% endif %}> Romanzo</option></select>
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Cerca</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <!-- TABELLA -->
+
+    <div class="card shadow">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Copertina</th>
+                        <th>Titolo</th>
+                        <th>Autore</th>
+                        <th>Genere</th>
+                        <th>Prezzo</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for libro in libri %}
+
+                    <tr>
+                        <td>{{ libro[0] }}</td>
+
+                        <td>{% if libro[5] %} <img src="{{ libro[5] }}" width="60">
+                          {% endif %}
+                        </td>
+
+                        <td>{{ libro[1] }}</td>
+
+                        <td>{{ libro[2] }}</td>
+
+                        <td> {{ libro[3] }}</td>
+
+                        <td>{{ libro[6] }}</td>
+
+                        <td>
+
+                            <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modificaLibroModal"
+                                    data-id="{{ libro[0] }}" data-titolo="{{ libro[1] }}" data-autore="{{ libro[2] }}" data-genere="{{ libro[3] }}" data-descrizione="{{ libro[4] }}">Modifica</button>
+
+                            <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#eliminaLibroModal"
+                                    data-id="{{ libro[0] }}" data-titolo="{{ libro[1] }}">Elimina</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+            <nav class="mt-3">
+
+    <ul class="pagination justify-content-center">
+
+    {% if pagina > 1 %}
+    <li class="page-item">
+        <a class="page-link"href="{{ url_for( 'admin', sezione='libri', pagina=pagina-1, q=request.args.get('q'), genere=request.args.get('genere') ) }}">Precedente
+        </a>
+    </li>
+    {% endif %}
+
+    {% for p in range(1, totale_pagine + 1) %}
+    <li class="page-item {% if p == pagina %}active{% endif %}">
+        <a class="page-link"
+           href="{{ url_for( 'admin', sezione='libri', pagina=p, q=request.args.get('q'), genere=request.args.get('genere') ) }}">{{ p }}</a>
+    </li>
+    {% endfor %}
+
+    {% if pagina < totale_pagine %}
+    <li class="page-item">
+        <a class="page-link" href="{{ url_for( 'admin', sezione='libri', pagina=pagina+1, q=request.args.get('q'),genere=request.args.get('genere') ) }}"> Successiva </a>
+    </li>
+    {% endif %}
+
+</ul>
+</nav>
+
+        </div>
+
+    </div>
+
+</section>
+           <!-- SEZIONE EVENTI -->
+
+            <section id="eventi" class="content-section">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Gestione Eventi</h1>
+
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#aggiungiEventoModal">Nuovo Evento</button>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Immagine</th>
+                <th>Titolo</th>
+                <th>Data</th>
+                <th>Descrizione</th>
+                <th>Luogo</th>
+                <th>Azioni</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for evento in eventi %}
+            <tr>
+                <td>{{ evento[0] }}</td>
+                <td>{% if evento[4] %}<img src="{{ evento[4] }}" width="70" class="img-thumbnail">{% endif %}</td>
+                <td>{{ evento[1] }}</td>
+                <td>{{ evento[3] }}</td>
+                <td>{{ evento[2] }}</td>
+                <td>{{ evento[5] }}</td>
+                <td>
+
+        <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modificaEventoModal"
+            data-id="{{ evento[0] }}"
+            data-titolo="{{ evento[1] }}"
+            data-data="{{ evento[3] }}"
+            data-luogo="{{ evento[5] }}"
+            data-descrizione="{{ evento[2] }}"
+            data-immagine="{{ evento[4] }}">Modifica</button>
+
+        <button
+            class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#eliminaEventoModal"
+            data-id="{{ evento[0] }}" data-titolo="{{ evento[1] }}">Elimina</button>
+    </td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+           <!--SEZIONE WORKSHOP-->
+           <section id="workshop" class="content-section">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Gestione Workshop</h1>
+
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#aggiungiWorkshopModal">Nuovo Workshop</button>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Immagine</th>
+                <th>Titolo</th>
+                <th>Data</th>
+                <th>Descrizione</th>
+                <th>Luogo</th>
+                <th>Azioni</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for workshop in workshops %}
+            <tr>
+                <td>{{ workshop[0] }}</td>
+                <td>{% if workshop[5] %}<img src="{{ workshop[5] }}" width="70" class="img-thumbnail">{% endif %}</td>
+                <td>{{ workshop[1] }}</td>
+                <td>{{ workshop[3] }}</td>
+                <td>{{ workshop[2] }}</td>
+                <td>{{ workshop[4] }}</td>
+                <td>
+
+        <button class="btn btn-warning btn-sm"
+    data-bs-toggle="modal"
+    data-bs-target="#modificaWorkshopModal"
+    data-id="{{ workshop[0] }}"
+    data-titolo="{{ workshop[1] }}"
+    data-data="{{ workshop[3] }}"
+    data-luogo="{{ workshop[4] }}"
+    data-descrizione="{{ workshop[2] }}"
+    data-immagine="{{ workshop[5] }}">
+    Modifica
+</button>
+
+        <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#eliminaWorkshopModal"
+            data-id="{{ workshop[0] }}" data-titolo="{{ workshop[1] }}">Elimina</button>
+    </td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+        <!-- VENDITE -->
+
+<section id="vendite" class="content-section">
+    <h1 class="mb-4">Analisi Vendite</h1>
+
+    <!-- PRIMA RIGA KPI -->
+    <div class="row mb-4">
+
+        <!-- TOP SELLER -->
+
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h5>Top Seller</h5>
+                    <h3>{{ top_seller }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- INCASSO -->
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h5>Incasso Totale</h5>
+                    <h3>€ {{ incasso_totale }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONVERSION RATE -->
+
+        <div class="col-md-4">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <h5>Conversion Rate</h5>
+                    <h3>{{ conversion_rate }}%</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SECONDA RIGA -->
+
+    <div class="row mb-4">
+
+        <!-- AI -->
+        <div class="col-md-6">
+            <div class="card shadow border-success h-100">
+                <div class="card-body">
+                    <h5>Continua a sponsorizzare...</h5>
+
+                    <h4>{{ titolo_ml }}</h4>
+                    <p>Probabilità di successo: {{ score_ml }}%</p>
+                    <p>Accuratezza modello: {{ accuracy }}%</p>
+
+                    <small>Libro consigliato per la promozione.</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOW SELLER -->
+
+        <div class="col-md-6">
+            <div class="card shadow border-danger h-100">
+                <div class="card-body">
+                    <h5>Low Seller</h5>
+                    <h4>{{ low_seller }}</h4>
+                    <p class="text-danger">Vendite: {{ low_vendite }}</p>
+
+                    <small>Libro con le performance peggiori.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAFICO -->
+
+    <div class="card shadow">
+
+        <div class="card-body">
+            <h4 class="mb-3">Andamento Vendite Maggio 2026</h4>
+            <canvas id="graficoVendite"></canvas>
+        </div>
+    </div>
+
+</section>
+       <!--GESTIONE CAROUSEL-->
+ <section id="carousel" class="content-section">
+      <h1>Gestione Carousel Homepage</h1>
+
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#aggiungiCarouselModal">Aggiungi Libro</button>
+
+     <table class="table">
+
+    <thead>
+        <tr>
+            <th>Copertina</th>
+            <th>Titolo</th>
+            <th>Ordine</th>
+            <th>Azioni</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for libro in carousel %}
+
+        <tr>
+            <td><img src="{{ libro[2] }}" width="60"></td>
+            <td>{{ libro[1] }}</td>
+            <td>{{ libro[3] }}</td>
+            <td>
+                <form method="POST" action="/admin/carousel/elimina/{{ libro[0] }}">
+                    <button class="btn btn-danger btn-sm">Elimina</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+</section>
+           <!--SEZIONE BOOKCLUB-->
+           <section id="bookclub" class="content-section">
+
+    <h1 class="mb-4">Gestione Book Club</h1>
+
+    <div class="card shadow">
+        <div class="card-body">
+            {% if book_club %}
+
+            <h3>{{ book_club[2] }}</h3>
+
+            <p>{{ book_club[7] }}</p>
+
+            <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modificaBookClubModal">Modifica</button>
+            {% else %}
+
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modificaBookClubModal">Crea Book Club</button>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+
+        </div>
+    </div>
+</div>
+<!-- MODAL AGGIUNTA LIBRO -->
+
+<div class="modal fade" id="aggiungiLibroModal" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+            <form method="POST" action="{{ url_for('aggiungi_libro') }}" enctype="multipart/form-data">
+
+              <div class="modal-header">
+                    <h5 class="modal-title">Aggiungi Nuovo Libro</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                      <label class="form-label">Titolo</label>
+                        <input type="text" name="titolo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Autore</label>
+                        <input type="text" name="autore" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Genere</label>
+                        <input type="text" name="genere" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Descrizione</label>
+                        <textarea name="descrizione" rows="4" class="form-control"></textarea>
+                    </div>
+
+                    <hr>
+
+                    <h6>Copertina</h6>
+
+                    <div class="mb-3">
+                        <label class="form-label">URL immagine</label>
+                        <input type="text" name="copertina_url" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Oppure carica dal PC</label>
+                        <input type="file" name="copertina_file" class="form-control">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                    <button type="submit" class="btn btn-success">Salva Libro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--MODAL MODIFICA LIBRO-->
+<div class="modal fade" id="modificaLibroModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <form id="formModifica" method="POST" enctype="multipart/form-data">
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifica Libro</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <input type="hidden" id="edit-id">
+                    <div class="mb-3">
+                        <label>Titolo</label>
+                        <input type="text" id="edit-titolo" name="titolo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Autore</label>
+                        <input type="text" id="edit-autore" name="autore" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Genere</label>
+                        <input type="text" id="edit-genere" name="genere" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Descrizione</label>
+                        <textarea id="edit-descrizione" name="descrizione" class="form-control" rows="4"></textarea>
+                    </div>
+                    <div class="mb-3">
+                    <label>Prezzo (€)- Mettere la virgola, non il punto!</label>
+                        <input type="number" step="0.01" id="edit-prezzo" name="prezzo" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label>Immagine Copertina</label>
+                    <input type="file"  id="edit-copertina" name="copertina_file" class="form-control" accept="image/*">
+
+                </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Salva Modifiche</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<!--MODAL ELIMINAZIONE LIBRO-->
+
+<div class="modal fade" id="eliminaLibroModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form id="formElimina" method="POST">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Conferma Eliminazione</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Sei sicuro di voler eliminare il libro:</p>
+                    <h5 id="deleteBookTitle"></h5>
+                    <p class="text-danger"> Questa operazione è irreversibile.</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                    <button type="submit" class="btn btn-danger">Elimina</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--MODAL EVENTI-->
+<div class="modal fade" id="aggiungiEventoModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <form method="POST" action="{{ url_for('aggiungi_evento') }}" enctype="multipart/form-data">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Nuovo Evento</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Titolo Evento</label>
+                        <input type="text" name="titolo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Data Evento</label>
+                        <input type="date" name="data_evento" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Luogo Evento</label>
+                        <input type="text" name="luogo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Descrizione</label>
+                        <textarea name="descrizione" rows="5" class="form-control"></textarea>
+                    </div>
+
+                   <div class="mb-3">
+                        <label class="form-label">Immagine</label>
+                        <input type="file" name="img_evento" class="form-control">
+                    </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Salva Evento</button>
+                </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--MODAL PER LA MODIFICA EVENTO-->
+<div class="modal fade"
+     id="modificaEventoModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <form id="formModificaEvento" method="POST" enctype="multipart/form-data">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifica Evento</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="edit-evento-id">
+                    <div class="mb-3">
+                        <label>Titolo Evento</label>
+                        <input type="text" id="edit-evento-titolo" name="titolo" class="form-control" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Data Evento</label>
+                        <input type="date" id="edit-evento-data" name="data_evento" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Luogo Evento</label>
+                        <input type="text" id="edit-evento-luogo" name="luogo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Descrizione</label>
+                        <textarea id="edit-evento-descrizione" name="descrizione" rows="5" class="form-control"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+
+    <label>Immagine Evento</label>
+
+    <input type="file" id="edit-evento-immagine" name="img_evento" class="form-control" accept="image/*">
+
+                </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Salva Modifiche</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--MODAL PER L'ELIMINAZIONE DI UN EVENTO-->
+<div class="modal fade"
+     id="eliminaEventoModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <form id="formEliminaEvento" method="POST">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Conferma Eliminazione</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <p>Sei sicuro di voler eliminare l'evento:</p>
+
+                    <h5 id="deleteEventoTitle"></h5>
+                    <p class="text-danger">Questa operazione è irreversibile.</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                    <button type="submit" class="btn btn-danger">Elimina</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--MODAL EVENTI-->
+<div class="modal fade" id="aggiungiWorkshopModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <form method="POST" action="{{ url_for('aggiungi_workshop') }}" enctype="multipart/form-data">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Nuovo Workshop</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Titolo Workshop</label>
+                        <input type="text" name="titolo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Data Workshop</label>
+                        <input type="date" name="data_workshop" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Luogo Workshop</label>
+                        <input type="text" name="luogo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Descrizione</label>
+                        <textarea name="descrizione" rows="5" class="form-control"></textarea>
+                    </div>
+
+                   <div class="mb-3">
+                        <label class="form-label">Immagine</label>
+                        <input type="file" name="img_workshop" class="form-control">
+                    </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Salva Workshop</button>
+                </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--MODAL PER LA MODIFICA Workshop-->
+<div class="modal fade"
+     id="modificaWorkshopModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <form id="formModificaWorkshop" method="POST" enctype="multipart/form-data">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Modifica Workshop</h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="edit-workshop-id" name="id">
+                    <div class="mb-3">
+                        <label>Titolo Workshop</label>
+                        <input type="text" id="edit-workshop-titolo" name="titolo" class="form-control" required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label>Data Workshop</label>
+                        <input type="date" id="edit-workshop-data" name="data_workshop" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Luogo Workshop</label>
+                        <input type="text" id="edit-workshop-luogo" name="luogo" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Descrizione</label>
+                        <textarea id="edit-workshop-descrizione" name="descrizione" rows="5" class="form-control"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+
+    <label>Immagine Workshop</label>
+
+    <input type="file" id="edit-workshop-immagine" name="img_workshop" class="form-control" accept="image/*">
+
+                </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Salva Modifiche</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--MODAL PER L'ELIMINAZIONE DI UN WORKSHOP-->
+<div class="modal fade"
+     id="eliminaWorkshopModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <form id="formEliminaWorkshop" method="POST">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Conferma Eliminazione</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <p>Sei sicuro di voler eliminare il workshop:</p>
+
+                    <h5 id="deleteWorkshopTitle"></h5>
+                    <p class="text-danger">Questa operazione è irreversibile.</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annulla</button>
+                    <button type="submit" class="btn btn-danger">Elimina</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--MODAL CAROUSEL AGGIUNTA-->
+<div class="modal fade"
+     id="aggiungiCarouselModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="/admin/carousel/aggiungi">
+
+                <div class="modal-body">
+
+                    <label>Libro</label>
+
+                    <select name="libro_id" class="form-select">
+
+                        {% for libro in libri %}
+                        <option value="{{ libro[0] }}">{{ libro[1] }}</option>
+                        {% endfor %}
+
+                    </select>
+
+                    <label class="mt-3">Ordine</label>
+
+                    <input type="number" name="ordine" class="form-control"></div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-success">Salva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!--MODAL BOOKSTORE-MODIFICA-->
+<div class="modal fade" id="modificaBookClubModal">
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="POST" action="/admin/bookclub/modifica">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">Modifica Book Club</h5>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <label>Libro del mese</label>
+                    <select name="libro_id" class="form-select">
+
+                        {% for libro in libri %}
+
+                        <option value="{{ libro[0] }}">{{ libro[1] }}</option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <label class="mt-3">Data incontro</label>
+
+                    <input type="date" name="data_incontro" class="form-control">
+
+                    <label class="mt-3">Orario</label>
+
+                    <input type="time" name="orario" class="form-control">
+
+                    <label class="mt-3">Luogo</label>
+
+                    <input type="text" name="luogo" class="form-control">
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-success">Salva</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<!--GRAFICO-->
+<script>
+const giorni = {{ giorni|default([])|tojson }};
+const incassi = {{ incassi|default([])|tojson }};
+</script>
+{% endblock %}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <title>La nostra Storia</title>
+<!-- Font Awesome-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+   <!--Bootstrap-->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<header class="bg-dark">
+        <nav class="navbar navbar-expand-lg bg-dark navbar-dark border-bottom border-warning border-2">
+    <div class="container-fluid">
+        <!-- Brand / Logo -->
+        <a class="navbar-brand text-warning font-weight-bold" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='img/logo_libreria.png') }}" alt="Logo" width="100" class="d-inline-block align-text-top">
+        </a>
+
+        <!-- Toggler per Mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Link della Navbar -->
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-uppercase fw-bold">
+                <li class="nav-item">
+                    <a class="nav-link text-white link-warning px-3" aria-current="page" href="{{ url_for('eventi') }}" title="Vai agli eventi">Eventi</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white link-warning px-3" href="{{ url_for('storia') }}" title="La nostra storia">La Nostra Storia</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white link-warning px-3" href="{{ url_for('workshop') }}" title="I nostri workshop">Workshop</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white link-warning px-3" href="{{ url_for('contatti') }}" title="Vai ai contatti">Contatti</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+    </header>
+
+
+
+<footer class="bg-dark text-white pt-5 pb-4">
+  <div class="container text-center text-md-start">
+    <div class="row text-center text-md-start mt-3">
+
+      <!-- Colonna 1: Dati Importanti -->
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Libreria "Leggi&Rimani"</h5>
+        <p>Corso Umberto I, 4<br>
+        00195, Roma (RM)<br>
+        Tel: +39 060000000<br>
+        P.IVA: 12345678</p>
+      </div>
+
+      <!-- Colonna 2: Prodotti/Link utili -->
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Prodotti</h5>
+        <p><a href="#" class="text-white text-decoration-none">Libri</a></p>
+        <p><a href="#" class="text-white text-decoration-none">Audiolibri</a></p>
+        <p><a href="#" class="text-white text-decoration-none">FaQs</a></p>
+      </div>
+
+      <!-- Colonna 3: Contatti -->
+      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contatti</h5>
+        <p><i class="fas fa-home me-3"></i>Corso Umberto I, 4 00195, Roma (RM) </p>
+        <p><a href="#" class="text-white text-decoration-none">Lavora con noi</a></p>
+        <p><i class="fas fa-envelope me-3"></i> libreria@leggi&rimani.it</p>
+      </div>
+    </div>
+
+    <hr class="mb-4">
+
+    <!-- Sezione Copyright e Social -->
+    <div class="row align-items-center">
+      <div class="col-md-7 col-lg-8">
+        <p class="text-center text-md-start">Copyright ©2026 Tutti i diritti riservati da:
+          <a href="#" class="text-white text-decoration-none"><strong>Leggi&Rimani</strong></a>
+        </p>
+      </div>
+
+      <!-- Icone Social -->
+      <div class="col-md-5 col-lg-4">
+        <div class="text-center text-md-end">
+          <a href="#" class="text-white me-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-google"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+</body>
+</html>

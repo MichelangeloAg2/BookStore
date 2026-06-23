@@ -1,0 +1,21 @@
+body{
+    background:#f4f6f9;
+}
+
+.sidebar{
+    background:#212529;
+    min-height:100vh;
+    padding:20px;
+}
+
+.sidebar h3{
+    color:white;
+}
+
+.content-section{
+    display:none;
+}
+
+.active-section{
+    display:block;
+}

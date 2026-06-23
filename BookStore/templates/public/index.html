@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <title>Libreria "Leggi&Rimani"</title>
+    <!-- Font Awesome-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!--Bootstrap-->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+
+    <!--Style per la pagina Index-->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/index.css') }}">
+
+</head>
+<body>
+
+ <header class="bg-dark">
+       <nav class="navbar navbar-expand-lg bg-dark navbar-dark border-bottom border-warning border-2">
+    <div class="container-fluid">
+        <!-- Brand / Logo -->
+        <a class="navbar-brand text-warning font-weight-bold" href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='img/logo_libreria.png') }}" alt="Logo" width="100" class="d-inline-block align-text-top">
+        </a>
+
+        <!-- Toggler per Mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Link della Navbar -->
+        <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 text-uppercase fw-bold">
+                <li class="nav-item">
+                    <a class="nav-link text-white link-warning px-3" aria-current="page" href="{{ url_for('eventi') }}" title="Vai agli eventi">Eventi</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white link-warning px-3" href="{{ url_for('storia') }}" title="La nostra storia">La Nostra Storia</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white link-warning px-3" href="{{ url_for('workshop') }}" title="I nostri workshop">Workshop</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white link-warning px-3" href="{{ url_for('contatti') }}" title="Vai ai contatti">Contatti</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+    </header>
+
+<section class="hero_section">
+  <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+    <!-- Indicatori -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <!-- Contenuto Slide -->
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active" data-bs-interval="5000">
+        <img src="{{ url_for('static', filename='img/libro1.jpg') }}" class="d-block w-100 hero-img" alt="Libreria Leggi e Rimani">
+        <div class="carousel-caption hero-caption">
+          <h1 class="text-uppercase fw-bold text-warning">Benvenuti in Leggi&Rimani</h1>
+          <p class="fs-5 text-white">Esplora i nostri scaffali e lasciati trasportare dalle storie.</p>
+          <a href="{{ url_for('eventi') }}" class="btn btn-warning fw-bold text-uppercase mt-2">Scopri gli Eventi</a>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="{{ url_for('static', filename='img/libro2.jpg') }}" class="d-block w-100 hero-img" alt="I nostri Workshop">
+        <div class="carousel-caption hero-caption">
+          <h2 class="text-uppercase fw-bold text-white">I Nostri Workshop</h2>
+          <p class="fs-5 text-white-50">Impara, discuti e scrivi insieme a grandi autori del panorama italiano.</p>
+          <a href="{{ url_for('workshop') }}" class="btn btn-outline-warning fw-bold text-uppercase mt-2">Partecipa Ora</a>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="{{ url_for('static', filename='img/bookshop.jpg') }}" class="d-block w-100 hero-img" alt="Contatti">
+        <div class="carousel-caption hero-caption">
+          <h2 class="text-uppercase fw-bold text-warning">Vieni a Trovarci</h2>
+          <p class="fs-5 text-white">Ci trovi nel cuore di Roma. Passa a trovarci per un caffè e un buon libro.</p>
+          <a href="{{ url_for('contatti') }}" class="btn btn-warning fw-bold text-uppercase mt-2">Dove Siamo</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controlli Avanti/Indietro -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Precedente</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Successivo</span>
+    </button>
+
+  </div>
+</section>
+
+<section class="container my-5">
+
+    <h2 class="text-center mb-4">Top Seller del Mese</h2>
+
+    <div class="card shadow-lg border-0">
+        <div class="row g-0 align-items-center">
+
+            <!-- IMMAGINE -->
+
+            <div class="col-md-3 text-center">
+                <img src="{{ top_seller[1] }}" class="img-fluid rounded-start h-100" alt="{{ top_seller[0] }}">
+            </div>
+
+            <!-- TESTO -->
+
+            <div class="col-md-8">
+                <div class="card-body p-4 d-flex flex-column h-100">
+                    <h2 class="card-title text-center mb-4">{{ top_seller[0] }}</h2>
+
+                    <p class="card-text flex-grow-1">{{ top_seller[2] }}</p>
+
+                    <div class="text-end">
+                        <h4 class="text-success">€ {{ top_seller[3] }}</h4>
+                    </div>
+                    <span class="badge bg-warning text-dark mb-3">Bestseller di Maggio 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--CAROUSEL LIBRI-->
+    <section class="container my-5">
+
+    <h2 class="text-center mb-4">Consigliati dalla Libreria</h2>
+
+    <div id="carouselLibri" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+
+            {% for libro in carousel_libri %}
+
+            <div class="carousel-item {% if loop.first %}active{% endif %}">
+
+                <div class="text-center">
+                    <img src="{{ libro[1] }}" class="img-fluid rounded shadow" style="max-height:450px;">
+
+                    <h4 class="mt-3">{{ libro[0] }}</h4>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselLibri" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselLibri" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+</section>
+
+</section>
+
+<section class="container my-5">
+
+    <h2 class="text-center mb-4">Book Club del Mese</h2>
+
+    <div class="card shadow-lg">
+
+        <div class="row g-0 align-items-center">
+
+            <div class="col-md-4 text-center">
+                <img src="{{ book_club[3] }}" class="img-fluid rounded" style="max-height:350px;">
+            </div>
+
+            <div class="col-md-8">
+
+                <div class="card-body">
+
+                    <h2 class="text-center mb-3">{{ book_club[2] }}</h2>
+
+                    <p>{{ book_club[4] }}</p>
+
+                    <hr>
+
+                    <h5>{{ book_club[5] }}</h5>
+
+                    <h5>{{ book_club[6] }}</h5>
+
+                    <h5>{{ book_club[7] }}</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<footer class="bg-dark text-white pt-5 pb-4">
+  <div class="container text-center text-md-start">
+    <div class="row text-center text-md-start mt-3">
+
+      <!-- Colonna 1: Dati Importanti -->
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Libreria "Leggi&Rimani"</h5>
+        <p>Corso Umberto I, 4<br>
+        00195, Roma (RM)<br>
+        Tel: +39 060000000<br>
+        P.IVA: 12345678</p>
+      </div>
+
+      <!-- Colonna 2: Prodotti/Link utili -->
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Prodotti</h5>
+        <p><a href="#" class="text-white text-decoration-none">Libri</a></p>
+        <p><a href="#" class="text-white text-decoration-none">Audiolibri</a></p>
+        <p><a href="#" class="text-white text-decoration-none">FaQs</a></p>
+      </div>
+
+      <!-- Colonna 3: Contatti -->
+      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-warning">Contatti</h5>
+        <p><i class="fas fa-home me-3"></i>Corso Umberto I, 4 00195, Roma (RM) </p>
+        <p><a href="#" class="text-white text-decoration-none">Lavora con noi</a></p>
+        <p><i class="fas fa-envelope me-3"></i> libreria@leggi&rimani.it</p>
+      </div>
+    </div>
+
+    <hr class="mb-4">
+
+    <!-- Sezione Copyright e Social -->
+    <div class="row align-items-center">
+      <div class="col-md-7 col-lg-8">
+        <p class="text-center text-md-start">Copyright ©2026 Tutti i diritti riservati da:
+          <a href="#" class="text-white text-decoration-none"><strong>Leggi&Rimani</strong></a>
+        </p>
+      </div>
+
+      <!-- Icone Social -->
+      <div class="col-md-5 col-lg-4">
+        <div class="text-center text-md-end">
+          <a href="#" class="text-white me-4"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white me-4"><i class="fab fa-google"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+
+</body>
+</html>

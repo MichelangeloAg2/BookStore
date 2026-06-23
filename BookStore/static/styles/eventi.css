@@ -1,0 +1,27 @@
+.evento-card{
+    background:#f4c542;
+    border-radius:20px;
+    padding:20px;
+    margin:30px auto;
+    width: 80%;
+    max-width: 1200px;
+    display: flex;
+    align-items:center;
+    gap:20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.evento-img img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}
+.evento-title{
+    width:250px;
+    align-items: center;
+}
+
+.evento-desc{
+    flex:1;
+}
